@@ -15,16 +15,16 @@ using MinimalApi.DTOs;
 using MinimalApi.Infraestrutura.DB;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Builder;
 
 
 public class Startup
 {
     public Startup(IConfiguration configuration)
     {
-        if(configuration != null){
-            Configuration = configuration;
-            key = builder.Configuration.GetSection("Jwt").ToString();
-        }
+        Configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
+        key = Configuration["Jwt"] ?? throw new InvalidOperationException(
+            "A configuração 'Jwt' não foi encontrada.");
     }
 
     private string key;
@@ -82,8 +82,8 @@ public class Startup
 
         services.AddDbContext<DbContexto>(options => {
             options.UseMySql(
-                builder.Configuration.GetConnectionString("MySql"),
-                ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("mysql"))
+                Configuration!.GetConnectionString("MySql"),
+                ServerVersion.AutoDetect(Configuration!.GetConnectionString("MySql"))
             );
         });
     }
@@ -95,7 +95,7 @@ public class Startup
 
         app.UseAuthentication();
         app.UseAuthorization();
-        app.UseEndPoints(endpoints =>
+        app.UseEndpoints(endpoints =>
         {
             ErrosDeValidacao validaDTO(VeiculoDTO veiculoDTO)
             {
@@ -183,7 +183,7 @@ public class Startup
 
             string GerarTokenJwt(Administrador administrador)
             {   
-                if(!string.IsNullOrEmpty(key)) return string.Empty;
+                if (string.IsNullOrEmpty(key)) return string.Empty;
                 
                 var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
                 var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
