@@ -1,119 +1,93 @@
 # 🚀 Minimal API
 
-Projeto desenvolvido em **C# e .NET** com foco no aprendizado e na implementação de APIs utilizando a abordagem Minimal API do ASP.NET Core.
-
-## 📋 Sobre o projeto
-
-O Minimal API é um projeto voltado ao desenvolvimento de aplicações backend utilizando a estrutura Minimal APIs, recurso do ASP.NET Core que permite criar endpoints HTTP de maneira simplificada, reduzindo a necessidade de estruturas adicionais.
-
-O repositório também possui um projeto separado para testes, permitindo organizar a aplicação e suas verificações em diferentes partes da solução.
+API desenvolvida em **C# com ASP.NET Core Minimal API**, com o objetivo de praticar a criação de APIs REST, autenticação, autorização e integração com banco de dados.
 
 ## 🛠️ Tecnologias utilizadas
 
-- **C#** – Linguagem de programação.
-- **.NET / ASP.NET Core** – Plataforma para desenvolvimento de APIs.
-- **Minimal APIs** – Abordagem simplificada para criação de endpoints HTTP.
-- **Visual Studio** – Ambiente de desenvolvimento.
+- 💜 **C#** — Linguagem de programação.
+- 🌐 **ASP.NET Core Minimal API** — Desenvolvimento de endpoints REST.
+- 🔐 **JWT (JSON Web Token)** — Autenticação baseada em tokens.
+- 🛡️ **Role-Based Authorization** — Controle de acesso por perfis.
+- 🗄️ **Entity Framework Core** — Mapeamento objeto-relacional.
+- 🐬 **MySQL** — Banco de dados relacional.
+- 📖 **Swagger** — Documentação e testes dos endpoints.
+- 🧪 **Testes automatizados** — Validação do funcionamento da API.
+
+## 🔐 Autenticação e autorização
+
+O projeto implementa autenticação utilizando JWT, com geração e validação de tokens.
+
+Também possui controle de acesso baseado em funções (*Roles*), permitindo diferenciar as permissões dos usuários:
+
+- **Adm:** acesso às operações administrativas.
+- **Editor:** acesso às operações permitidas para seu perfil.
+
+Os endpoints protegidos exigem um token JWT válido no cabeçalho `Authorization`.
+
+## 🚘 Funcionalidades
+
+- Cadastro e gerenciamento de veículos.
+- Cadastro e gerenciamento de administradores.
+- Autenticação de administradores.
+- Consulta de registros com paginação.
+- Validação de dados recebidos pela API.
+- Controle de permissões por perfil.
 
 ## 🏗️ Estrutura do projeto
-
-A solução está organizada em dois projetos principais:
 
 ```text
 minimal-api/
 │
 ├── Api/
-│   └── Implementação da API
+│   └── Código-fonte da API
 │
 ├── Test/
-│   └── Projeto de testes
+│   └── Testes automatizados
 │
-├── minimal-api.sln
-└── .gitignore
+└── minimal-api.sln
 ```
 
-| Projeto | Responsabilidade |
-|---|---|
-| `Api` | Contém a implementação da API e seus endpoints. |
-| `Test` | Projeto destinado à implementação e execução de testes. |
-
-## 📚 Conceitos trabalhados
-
-### Minimal APIs
-
-- Criação de endpoints HTTP.
-- Organização de rotas.
-- Tratamento de requisições e respostas.
-- Desenvolvimento de serviços backend.
-
-### Desenvolvimento de APIs REST
-
-- Comunicação entre cliente e servidor.
-- Utilização de métodos HTTP.
-- Organização de recursos e endpoints.
-- Retorno de respostas HTTP.
-
-### Testes de software
-
-- Separação do projeto de testes.
-- Verificação do comportamento da aplicação.
-- Organização de testes automatizados.
-
-## 🚀 Como executar
+## ⚙️ Como executar
 
 ### Pré-requisitos
 
-- Visual Studio ou Visual Studio Code.
-- .NET SDK compatível com a solução.
+- .NET SDK compatível com o projeto.
+- MySQL instalado e configurado.
 
-### Instalação
+### 1️⃣ Clone o repositório
 
-1. Clone o repositório:
+```bash
+git clone https://github.com/Hannover22/minimal-api.git
+```
 
-   ```bash
-   git clone https://github.com/Hannover22/minimal-api.git
-   ```
+### 2️⃣ Acesse a pasta do projeto
 
-2. Entre na pasta do projeto:
+```bash
+cd minimal-api
+```
 
-   ```bash
-   cd minimal-api
-   ```
+### 3️⃣ Restaure as dependências
 
-3. Abra a solução `minimal-api.sln` no Visual Studio.
+```bash
+dotnet restore
+```
 
-4. Restaure as dependências:
+### 4️⃣ Execute a API
 
-   ```bash
-   dotnet restore
-   ```
+```bash
+dotnet run --project Api
+```
 
-5. Execute a API:
+### 🧪 Executando os testes
 
-   ```bash
-   dotnet run --project Api
-   ```
+```bash
+dotnet test
+```
 
-6. Para executar os testes:
+## 🎯 Objetivo do projeto
 
-   ```bash
-   dotnet test
-   ```
-
-## 🎯 Objetivos de aprendizado
-
-- Compreender o funcionamento de APIs utilizando ASP.NET Core.
-- Desenvolver endpoints com Minimal APIs.
-- Trabalhar com requisições e respostas HTTP.
-- Entender os fundamentos de APIs REST.
-- Organizar aplicações backend em projetos separados.
-- Praticar testes automatizados.
-- Aprimorar conhecimentos em C# e .NET.
-
-## 👨‍💻 Autor
-
-Desenvolvido por [Hannover22](https://github.com/Hannover22).
+Praticar o desenvolvimento de APIs REST com ASP.NET Core Minimal API, aplicando conceitos de autenticação JWT, autorização por perfis, persistência de dados e organização em camadas.
 
 ---
 
-*Projeto desenvolvido para fins educacionais e de aprimoramento dos conhecimentos em desenvolvimento backend com C# e .NET.*
+👨‍💻 Desenvolvido por [Hannover22](https://github.com/Hannover22).
